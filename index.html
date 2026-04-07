@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Competencias Clave en EduMakers — Infografía Interactiva</title>
+  <style>
+    /* ==============================================================
+       INFOGRAFÍA INTERACTIVA — EDUMAKERS
+       CSS Puro · Mobile First · WCAG 2.1 AA
+       ============================================================== */
+
+    /* ── RESET Y BASE ────────────────────────────────────────────── */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+      background-color: #FFFFFF;
+      color: #333333;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* ── CONTENEDOR PRINCIPAL ────────────────────────────────────── */
+    .infographic-container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 32px 16px 40px;
+    }
+
+    /* ── ENCABEZADO ──────────────────────────────────────────────── */
+    .infographic-header {
+      text-align: center;
+      margin-bottom: 44px;
+    }
+
+    .header-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #2A7F62;
+      background-color: #E8F4F0;
+      padding: 4px 14px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+    }
+
+    .header-title {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #1A3C5E;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .header-subtitle {
+      font-size: 0.92rem;
+      color: #555555;
+      max-width: 540px;
+      margin: 0 auto;
+      line-height: 1.65;
+    }
+
+    /* ── LISTA BASE ──────────────────────────────────────────────── */
+    .infographic-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* ─────────────────────────────────────────────────────────────
+       CADA ÍTEM — 8 EFECTOS HOVER COORDINADOS
+       ─────────────────────────────────────────────────────────────
+       1. Barra de acento izquierda     → scaleY(0→1)  [::before del li]
+       2. Semicírculo inferior          → rotate(-180→0) [::after ícono]
+       3. Resplandor del ícono          → box-shadow aparece
+       4. Rebote del emoji              → @keyframes bounce
+       5. Barrido de color en título    → background-position sweep
+       6. Línea ondulada bajo título    → scaleX(0→1) + @keyframes wave
+       7. Descripción: desliza + opaca  → translateY + opacity
+       8. Tarjeta: levanta + sombra     → translateY(-2px) + box-shadow
+       ─────────────────────────────────────────────────────────── */
+    .list-item {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 18px 16px;
+      border-radius: 12px;
+      background-color: #FAFCFB;
+      min-height: 44px;
+      transition: all 0.4s ease-in-out;
+      transform: translateY(0);
+    }
+
+    /* EFECTO 8: Tarjeta se levanta y gana sombra */
+    .list-item:hover,
+    .list-item:focus {
+      background-color: #E8F4F0;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 16px rgba(26, 60, 94, 0.07);
+      outline: none;
+    }
+
+    .list-item:focus-visible {
+      outline: 3px solid #2A7F62;
+      outline-offset: 3px;
+      background-color: #E8F4F0;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 16px rgba(26, 60, 94, 0.07);
+    }
+
+    /* EFECTO 1: Barra de acento izquierda (scaleY reveal) */
+    .list-item::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 14px;
+      bottom: 14px;
+      width: 4px;
+      background-color: #2A7F62;
+      border-radius: 0 4px 4px 0;
+      transform: scaleY(0);
+      transform-origin: center;
+      transition: all 0.4s ease-in-out;
+    }
+
+    .list-item:hover::before,
+    .list-item:focus::before {
+      transform: scaleY(1);
+    }
+
+    /* ── CONTENEDOR DEL ÍCONO ────────────────────────────────────── */
+    .icon-wrapper {
+      position: relative;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background-color: rgba(42, 127, 98, 0.06);
+      transition: all 0.4s ease-in-out;
+    }
+
+    /* EFECTO 3: Resplandor del ícono al completarse */
+    .list-item:hover .icon-wrapper,
+    .list-item:focus .icon-wrapper {
+      background-color: transparent;
+      box-shadow:
+        0 0 0 5px rgba(42, 127, 98, 0.14),
+        0 4px 18px rgba(42, 127, 98, 0.12);
+    }
+
+    /* ─────────────────────────────────────────────────────────────
+       EFECTO 2 (PRINCIPAL #18): SEMICÍRCULOS ROTATORIOS
+
+       ::before → SEMICÍRCULO SUPERIOR (siempre visible)
+       ::after  → SEMICÍRCULO INFERIOR (se rota al hover)
+
+       El semicírculo inferior tiene transform-origin en
+       center top (ecuador del círculo). Inicialmente
+       rotate(-180deg) lo pliega hacia arriba, ocultándolo
+       detrás del superior. Al hover, rota a 0deg completando
+       el fondo circular.
+
+       ╔══════════════════════════════════════════════════════════╗
+       ║  PARA AJUSTAR LA VELOCIDAD DE ROTACIÓN:                ║
+       ║  Cambia "0.4s" en el transition de                     ║
+       ║  `.icon-wrapper::after` (línea marcada con ★).         ║
+       ║  · 0.2s → muy rápido (snap instantáneo)               ║
+       ║  · 0.4s → estándar, equilibrado ← valor actual       ║
+       ║  · 0.7s → lento, elegante                             ║
+       ║  · 1.0s → muy lento, dramático                        ║
+       ║  Para efecto rebote, cambia ease-in-out por:           ║
+       ║  cubic-bezier(0.34, 1.56, 0.64, 1)                   ║
+       ╚══════════════════════════════════════════════════════════╝
+       ─────────────────────────────────────────────────────────── */
+
+    /* Semicírculo superior — siempre presente */
+    .icon-wrapper::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 50%;
+      background-color: #2A7F62;
+      border-radius: 50% 50% 0 0;
+      z-index: 1;
+      transition: all 0.4s ease-in-out;
+    }
+
+    /* Semicírculo inferior — oculto, se rota al hover */
+    .icon-wrapper::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 50%;
+      background-color: #2A7F62;
+      border-radius: 0 0 50% 50%;
+      transform-origin: center top;
+      transform: rotate(-180deg);
+      z-index: 0;
+      /* ★ VELOCIDAD DE ROTACIÓN: ajusta "0.4s" aquí ★ */
+      transition: all 0.4s ease-in-out;
+    }
+
+    .list-item:hover .icon-wrapper::after,
+    .list-item:focus .icon-wrapper::after {
+      transform: rotate(0deg);
+    }
+
+    /* EFECTO 4: Rebote del emoji al activarse el ícono */
+    .emoji {
+      position: relative;
+      z-index: 2;
+      font-size: 22px;
+      line-height: 1;
+      transition: all 0.4s ease-in-out;
+    }
+
+    .list-item:hover .emoji,
+    .list-item:focus .emoji {
+      animation: emoji-bounce 0.5s ease forwards;
+    }
+
+    @keyframes emoji-bounce {
+      0%   { transform: scale(1); }
+      35%  { transform: scale(1.3); }
+      65%  { transform: scale(1.08); }
+      100% { transform: scale(1.18); }
+    }
+
+    /* ── BLOQUE DE TEXTO (columna derecha) ──────────────────────── */
+    .item-content {
+      flex: 1;
+      padding-top: 2px;
+      min-width: 0;
+    }
+
+    /* ─────────────────────────────────────────────────────────────
+       EFECTO 5: BARRIDO DE COLOR EN EL TÍTULO
+
+       Usa un degradado con background-size: 250% y
+       background-clip: text. Al hover, background-position
+       pasa de 0% a 100%, transformando el azul marino en
+       verde esmeralda de izquierda a derecha.
+
+       El <span class="title-text"> en el HTML es necesario
+       porque background-clip: text requiere el degradado
+       aplicado directamente al texto, no al contenedor.
+       ─────────────────────────────────────────────────────────── */
+    .item-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      line-height: 1.35;
+      margin-bottom: 8px;
+      display: inline-block;
+      position: relative;
+      transition: all 0.4s ease-in-out;
+    }
+
+    .title-text {
+      background: linear-gradient(
+        90deg,
+        #1A3C5E 0%,
+        #1A3C5E 42%,
+        #2A7F62 58%,
+        #2A7F62 100%
+      );
+      background-size: 250% 100%;
+      background-position: 0% 0%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      transition: background-position 0.4s ease-in-out;
+    }
+
+    .list-item:hover .title-text,
+    .list-item:focus .title-text {
+      background-position: 100% 0%;
+    }
+
+    /* ─────────────────────────────────────────────────────────────
+       EFECTO 6 (SECUNDARIO #24): LÍNEA ONDULADA CON REVELADO
+
+       ::after del título. Combina DOS animaciones:
+       a) scaleX(0 → 1): la línea se dibuja de izquierda a derecha
+       b) @keyframes wave-move: la onda se desplaza horizontalmente
+
+       Delay de 0.35s para que scaleX termine antes de ondular.
+
+       ╔══════════════════════════════════════════════════════════╗
+       ║  PARA CAMBIAR EL SVG DE LA ONDA:                       ║
+       ║                                                        ║
+       ║  SVG original (sin codificar):                         ║
+       ║  <svg xmlns="http://www.w3.org/2000/svg"              ║
+       ║    width="200" height="12" viewBox="0 0 200 12">      ║
+       ║    <path d="M0 6 Q25 0 50 6 Q75 12 100 6             ║
+       ║            Q125 0 150 6 Q175 12 200 6"                 ║
+       ║      fill="none" stroke="#1A3C5E" stroke-width="3"     ║
+       ║      stroke-linecap="round"/>                          ║
+       ║  </svg>                                                ║
+       ║                                                        ║
+       ║  Parámetros editables:                                 ║
+       ║  · stroke="#1A3C5E" → color de la onda                 ║
+       ║  · stroke-width="3"  → grosor                          ║
+       ║  · Valores Q         → amplitud de la curva            ║
+       ║  · width/height      → tamaño del mosaico (repite)     ║
+       ║                                                        ║
+       ║  Codifica en base64 y reemplaza la URL marcada con ★   ║
+       ║  Actualiza background-size con las nuevas dimensiones. ║
+       ║                                                        ║
+       ║  PARA AJUSTAR LA VELOCIDAD DE LA ONDA:                ║
+       ║  Cambia "1.5s" en `animation: wave-move 1.5s ...`      ║
+       ║  · 0.8s → rápida                                       ║
+       ║  · 1.5s → estándar ← valor actual                     ║
+       ║  · 3.0s → lenta y relajada                             ║
+       ║                                                        ║
+       ║  PARA AJUSTAR EL DELAY ANTES DE QUE ONDULE:            ║
+       ║  Cambia "0.35s" en `... 1.5s linear 0.35s infinite`    ║
+       ╚══════════════════════════════════════════════════════════╝
+       ─────────────────────────────────────────────────────────── */
+    .item-title::after {
+      content: "";
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 100%;
+      height: 12px;
+      /* ★ SVG EN BASE64 DE LA LÍNEA ONDULADA — reemplazar aquí ★ */
+      background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMTIiIHZpZXdCb3g9IjAgMCAyMDAgMTIiPjxwYXRoIGQ9Ik0wIDZRMjUgMCA1MCA2UTc1IDEyIDEwMCA2UTEyNSAwIDE1MCA2UTE3NSAxMiAyMDAgNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMUEzQzVFIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==");
+      background-repeat: repeat-x;
+      background-size: 200px 12px;
+      background-position: 0 0;
+      opacity: 0;
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: all 0.4s ease-in-out;
+      pointer-events: none;
+    }
+
+    .list-item:hover .item-title::after,
+    .list-item:focus .item-title::after {
+      opacity: 1;
+      transform: scaleX(1);
+      /* ★ VELOCIDAD DE ONDA: ajusta "1.5s" — DELAY: ajusta "0.35s" ★ */
+      animation: wave-move 1.5s linear 0.35s infinite;
+    }
+
+    @keyframes wave-move {
+      from { background-position: 0 0; }
+      to   { background-position: 200px 0; }
+    }
+
+    /* EFECTO 7: Descripción se desliza y gana opacidad */
+    .item-desc {
+      font-size: 0.88rem;
+      color: #444444;
+      line-height: 1.7;
+      transform: translateY(5px);
+      opacity: 0.78;
+      transition: all 0.4s ease-in-out;
+    }
+
+    .list-item:hover .item-desc,
+    .list-item:focus .item-desc {
+      transform: translateY(0);
+      opacity: 1;
+      color: #2D2D2D;
+    }
+
+    /* ── PIE DE PÁGINA (FOOTER) ─────────────────────────────────── */
+    .infographic-footer {
+      margin-top: 52px;
+    }
+
+    .footer-separator {
+      height: 3px;
+      background: linear-gradient(
+        to right,
+        transparent 0%,
+        #2A7F62 20%,
+        #1A3C5E 50%,
+        #2A7F62 80%,
+        transparent 100%
+      );
+    }
+
+    .footer-content {
+      background-color: #1A3C5E;
+      padding: 24px 20px;
+    }
+
+    .footer-source {
+      font-size: 0.72rem;
+      line-height: 1.65;
+      color: #FFFFFF;
+      margin-bottom: 8px;
+    }
+
+    .footer-author {
+      font-size: 0.72rem;
+      color: #FFFFFF;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    /* ── RESPONSIVE: TABLET (≥640px) ────────────────────────────── */
+    @media (min-width: 640px) {
+      .infographic-container {
+        padding: 48px 32px 56px;
+      }
+
+      .header-title {
+        font-size: 2rem;
+      }
+
+      .header-subtitle {
+        font-size: 0.98rem;
+      }
+
+      .infographic-list {
+        gap: 14px;
+      }
+
+      .list-item {
+        gap: 20px;
+        padding: 22px 24px;
+      }
+
+      .list-item::before {
+        top: 16px;
+        bottom: 16px;
+        width: 5px;
+      }
+
+      .icon-wrapper {
+        width: 60px;
+        height: 60px;
+      }
+
+      .emoji {
+        font-size: 26px;
+      }
+
+      .item-title {
+        font-size: 1.12rem;
+        margin-bottom: 10px;
+      }
+
+      .item-desc {
+        font-size: 0.92rem;
+      }
+
+      .item-title::after {
+        height: 13px;
+        bottom: -10px;
+        background-size: 200px 13px;
+      }
+
+      .footer-content {
+        padding: 28px 32px;
+      }
+
+      .footer-source,
+      .footer-author {
+        font-size: 0.76rem;
+      }
+    }
+
+    /* ── RESPONSIVE: ESCRITORIO (≥960px) ────────────────────────── */
+    @media (min-width: 960px) {
+      .infographic-container {
+        padding: 64px 40px 72px;
+      }
+
+      .header-title {
+        font-size: 2.4rem;
+      }
+
+      .header-subtitle {
+        font-size: 1.05rem;
+      }
+
+      .infographic-list {
+        gap: 16px;
+      }
+
+      .list-item {
+        gap: 24px;
+        padding: 24px 28px;
+        border-radius: 14px;
+      }
+
+      .list-item:hover,
+      .list-item:focus {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 24px rgba(26, 60, 94, 0.09);
+      }
+
+      .list-item:focus-visible {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 24px rgba(26, 60, 94, 0.09);
+      }
+
+      .list-item::before {
+        top: 18px;
+        bottom: 18px;
+        width: 5px;
+      }
+
+      .icon-wrapper {
+        width: 64px;
+        height: 64px;
+      }
+
+      .emoji {
+        font-size: 28px;
+      }
+
+      .item-title {
+        font-size: 1.2rem;
+        margin-bottom: 10px;
+      }
+
+      .item-desc {
+        font-size: 0.95rem;
+      }
+
+      .item-title::after {
+        height: 14px;
+        bottom: -10px;
+        background-size: 200px 14px;
+      }
+
+      .footer-content {
+        padding: 32px 40px;
+      }
+    }
+
+    /* ── ACCESIBILIDAD: REDUCCIÓN DE MOVIMIENTO ─────────────────── */
+    @media (prefers-reduced-motion: reduce) {
+      .list-item:hover,
+      .list-item:focus,
+      .list-item:focus-visible {
+        transform: none;
+      }
+
+      .list-item::before {
+        transition-duration: 0.01s;
+      }
+
+      .icon-wrapper::after {
+        transform: none;
+        transition-duration: 0.01s;
+      }
+
+      .icon-wrapper {
+        transition-duration: 0.01s;
+      }
+
+      .emoji {
+        transition-duration: 0.01s;
+      }
+
+      .list-item:hover .emoji,
+      .list-item:focus .emoji {
+        animation: none;
+        transform: scale(1.15);
+      }
+
+      .title-text {
+        transition-duration: 0.01s;
+      }
+
+      .item-title::after {
+        transition-duration: 0.01s;
+      }
+
+      .list-item:hover .item-title::after,
+      .list-item:focus .item-title::after {
+        animation: none;
+      }
+
+      .item-desc {
+        transition-duration: 0.01s;
+        transform: none;
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="infographic-container">
+
+    <!-- ========================================
+         ENCABEZADO DE LA INFOGRAFÍA
+         ======================================== -->
+    <header class="infographic-header">
+      <p class="header-tag">Infografía Interactiva</p>
+      <h1 class="header-title">Competencias Clave en EduMakers</h1>
+      <p class="header-subtitle">Hallazgos del programa de servicio social para la inclusión educativa en ingeniería</p>
+    </header>
+
+    <!-- ========================================
+         LISTA INTERACTIVA PRINCIPAL
+         Estructura: ul > li con rol ARIA
+         Cada ítem: ícono (izq.) + texto (der.)
+         El <span class="title-text"> permite
+         el barrido de color con background-clip: text
+         ======================================== -->
+    <ul role="list" class="infographic-list">
+
+      <!-- ÍTEM 1 -->
+      <li role="listitem" tabindex="0" class="list-item">
+        <div class="icon-wrapper" aria-label="Fabricación Digital como Aprendizaje Real">
+          <span class="emoji" aria-hidden="true">🔧</span>
+        </div>
+        <div class="item-content">
+          <h2 class="item-title">
+            <span class="title-text">Fabricación Digital como Aprendizaje Real</span>
+          </h2>
+          <p class="item-desc">Los estudiantes adquirieron habilidades técnicas en impresión 3D, corte láser y programación al construir materiales educativos accesibles para niños con discapacidad visual.</p>
+        </div>
+      </li>
+
+      <!-- ÍTEM 2 -->
+      <li role="listitem" tabindex="0" class="list-item">
+        <div class="icon-wrapper" aria-label="El Trabajo en Equipo como Competencia Central">
+          <span class="emoji" aria-hidden="true">🤝</span>
+        </div>
+        <div class="item-content">
+          <h2 class="item-title">
+            <span class="title-text">El Trabajo en Equipo como Competencia Central</span>
+          </h2>
+          <p class="item-desc">La colaboración fue el eje de todas las actividades: los estudiantes distribuyeron roles, delegaron tareas y se comunicaron bajo presión entre distintos campus universitarios.</p>
+        </div>
+      </li>
+
+      <!-- ÍTEM 3 -->
+      <li role="listitem" tabindex="0" class="list-item">
+        <div class="icon-wrapper" aria-label="Habilidades Duras y Blandas se Refuerzan Mutuamente">
+          <span class="emoji" aria-hidden="true">🧠</span>
+        </div>
+        <div class="item-content">
+          <h2 class="item-title">
+            <span class="title-text">Habilidades Duras y Blandas se Refuerzan Mutuamente</span>
+          </h2>
+          <p class="item-desc">Resolver fallas técnicas inesperadas exigió simultáneamente pensamiento crítico, toma de decisiones ágil y comunicación efectiva, demostrando la convergencia de ambos tipos de competencias.</p>
+        </div>
+      </li>
+
+      <!-- ÍTEM 4 -->
+      <li role="listitem" tabindex="0" class="list-item">
+        <div class="icon-wrapper" aria-label="La Empatía como Motor del Diseño Inclusivo">
+          <span class="emoji" aria-hidden="true">❤️</span>
+        </div>
+        <div class="item-content">
+          <h2 class="item-title">
+            <span class="title-text">La Empatía como Motor del Diseño Inclusivo</span>
+          </h2>
+          <p class="item-desc">Diseñar para usuarios reales con discapacidad visual desarrolló conciencia social profunda en los estudiantes, mejorando tanto los prototipos como su visión del rol del ingeniero en la sociedad.</p>
+        </div>
+      </li>
+
+      <!-- ÍTEM 5 -->
+      <li role="listitem" tabindex="0" class="list-item">
+        <div class="icon-wrapper" aria-label="El Servicio Social como Espacio Curricular de Alto Impacto">
+          <span class="emoji" aria-hidden="true">🎯</span>
+        </div>
+        <div class="item-content">
+          <h2 class="item-title">
+            <span class="title-text">El Servicio Social como Espacio Curricular de Alto Impacto</span>
+          </h2>
+          <p class="item-desc">Integrar el servicio comunitario al currículo bajo un enfoque de aprendizaje basado en retos y el modelo DUA potencia el desarrollo profesional integral de los estudiantes de ingeniería.</p>
+        </div>
+      </li>
+
+    </ul>
+
+  </main>
+
+  <!-- ========================================
+       PIE DE PÁGINA (FOOTER) — OBLIGATORIO
+       ======================================== -->
+  <footer class="infographic-footer">
+    <div class="footer-separator" aria-hidden="true"></div>
+    <div class="footer-content">
+      <p class="footer-source">Fuente: Engineering education for inclusion: developing transversal and disciplinary competencies with maker projects — DOI: 10.1080/03043797.2025.2502470</p>
+      <p class="footer-author">Diseñado por: Miguel Oyola</p>
+    </div>
+  </footer>
+
+</body>
+</html>
